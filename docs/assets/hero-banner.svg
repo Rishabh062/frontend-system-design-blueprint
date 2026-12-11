@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">Frontend Blueprint — free frontend system design course</title>
+  <desc id="desc">Animated banner: the Frontend Blueprint title types in, then the five RADIO steps — Requirements, Architecture, Data model, Interface, Optimizations — light up one after another while a request travels between them.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#1F1B16" opacity="0.10"/>
+    </pattern>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+      .ink { fill: #1F1B16; }
+      .muted { fill: #6B6257; }
+
+      /* Title + subtitle reveal */
+      .fade-up { animation: fadeUp .9s cubic-bezier(.2,.8,.2,1) both; }
+      .d1 { animation-delay: .1s; } .d2 { animation-delay: .35s; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+      /* Typewriter: a paper-coloured cover slides away in steps */
+      .typer { animation: type 2.6s steps(48, end) .9s both; }
+      @keyframes type { from { transform: translateX(0); } to { transform: translateX(634px); } }
+      .cursor { animation: cursorMove 2.6s steps(48, end) .9s both, blink 1s step-end 3.5s infinite; }
+      @keyframes cursorMove { from { transform: translateX(0); } to { transform: translateX(634px); } }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      /* RADIO chips pulse in sequence, forever */
+      .chip { transform-box: fill-box; transform-origin: center; animation: chip 7.5s ease-in-out infinite; }
+      .c1 { animation-delay: 3.6s; } .c2 { animation-delay: 5.1s; } .c3 { animation-delay: 6.6s; }
+      .c4 { animation-delay: 8.1s; } .c5 { animation-delay: 9.6s; }
+      @keyframes chip {
+        0%, 22%, 100% { transform: translateY(0); }
+        6%, 14% { transform: translateY(-8px); }
+      }
+      .glow { animation: glow 7.5s ease-in-out infinite; opacity: 0; }
+      .c1 .glow { animation-delay: 3.6s; } .c2 .glow { animation-delay: 5.1s; } .c3 .glow { animation-delay: 6.6s; }
+      .c4 .glow { animation-delay: 8.1s; } .c5 .glow { animation-delay: 9.6s; }
+      @keyframes glow { 0%, 22%, 100% { opacity: 0; } 6%, 14% { opacity: 1; } }
+
+      /* A request packet travels the track */
+      .packet { animation: travel 7.5s cubic-bezier(.45,0,.55,1) 3.6s infinite both; }
+      @keyframes travel {
+        0% { transform: translateX(0); opacity: 0; }
+        4% { opacity: 1; }
+        80% { transform: translateX(880px); opacity: 1; }
+        88%, 100% { transform: translateX(880px); opacity: 0; }
+      }
+      .track { stroke-dasharray: 6 8; animation: dash 1.2s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -28; } }
+
+      .float { animation: float 6s ease-in-out infinite; }
+      @keyframes float { 50% { transform: translateY(-6px); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+        .typer { display: none; }
+        .cursor { transform: translateX(634px); }
+        .glow { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Card with offset shadow (paper-and-ink style) -->
+  <rect x="18" y="18" width="1170" height="410" rx="18" fill="#1F1B16"/>
+  <rect x="8" y="8" width="1170" height="410" rx="18" fill="#FBF7EF" stroke="#1F1B16" stroke-width="2.5"/>
+  <rect x="8" y="8" width="1170" height="410" rx="18" fill="url(#dots)"/>
+
+  <!-- Window chrome -->
+  <g class="float">
+    <circle cx="44" cy="40" r="6" fill="#E8775A" stroke="#1F1B16" stroke-width="1.5"/>
+    <circle cx="64" cy="40" r="6" fill="#E9B44C" stroke="#1F1B16" stroke-width="1.5"/>
+    <circle cx="84" cy="40" r="6" fill="#6FA88B" stroke="#1F1B16" stroke-width="1.5"/>
+  </g>
+  <text x="1150" y="45" text-anchor="end" class="mono muted" font-size="14">~/frontend-blueprint</text>
+
+  <!-- Title -->
+  <g class="fade-up d1">
+    <text x="60" y="122" class="mono ink" font-size="60" font-weight="800" letter-spacing="-1.5">Frontend Blueprint</text>
+  </g>
+  <g class="fade-up d2">
+    <rect x="60" y="138" width="118" height="6" rx="3" fill="#E8775A"/>
+    <rect x="184" y="138" width="44" height="6" rx="3" fill="#E9B44C"/>
+    <rect x="234" y="138" width="22" height="6" rx="3" fill="#6FA88B"/>
+  </g>
+
+  <!-- Typewriter subtitle -->
+  <g>
+    <text x="60" y="190" class="mono ink" font-size="22">&gt; learn frontend system design. defend every call.</text>
+    <rect class="typer" x="84" y="166" width="780" height="34" fill="#FBF7EF"/>
+    <rect class="cursor" x="86" y="170" width="11" height="26" fill="#E8775A"/>
+  </g>
+
+  <!-- RADIO track -->
+  <line class="track" x1="140" y1="316" x2="1040" y2="316" stroke="#1F1B16" stroke-width="2" stroke-linecap="round"/>
+  <g class="packet">
+    <circle cx="140" cy="316" r="9" fill="#1F1B16"/>
+    <circle cx="140" cy="316" r="4" fill="#FBF7EF"/>
+  </g>
+
+  <!-- Chips -->
+  <g class="chip c1">
+    <rect class="glow" x="62" y="252" width="156" height="128" rx="14" fill="#E8775A" opacity="0.25"/>
+    <rect x="76" y="270" width="136" height="100" rx="12" fill="#1F1B16"/>
+    <rect x="70" y="264" width="136" height="100" rx="12" fill="#FDEDE7" stroke="#1F1B16" stroke-width="2"/>
+    <text x="138" y="312" text-anchor="middle" class="mono" font-size="34" font-weight="800" fill="#C9553A">R</text>
+    <text x="138" y="342" text-anchor="middle" class="mono ink" font-size="13">Requirements</text>
+  </g>
+  <g class="chip c2">
+    <rect class="glow" x="287" y="252" width="156" height="128" rx="14" fill="#E9B44C" opacity="0.25"/>
+    <rect x="301" y="270" width="136" height="100" rx="12" fill="#1F1B16"/>
+    <rect x="295" y="264" width="136" height="100" rx="12" fill="#FCF3DF" stroke="#1F1B16" stroke-width="2"/>
+    <text x="363" y="312" text-anchor="middle" class="mono" font-size="34" font-weight="800" fill="#B9862A">A</text>
+    <text x="363" y="342" text-anchor="middle" class="mono ink" font-size="13">Architecture</text>
+  </g>
+  <g class="chip c3">
+    <rect class="glow" x="512" y="252" width="156" height="128" rx="14" fill="#6FA88B" opacity="0.25"/>
+    <rect x="526" y="270" width="136" height="100" rx="12" fill="#1F1B16"/>
+    <rect x="520" y="264" width="136" height="100" rx="12" fill="#E6F2EB" stroke="#1F1B16" stroke-width="2"/>
+    <text x="588" y="312" text-anchor="middle" class="mono" font-size="34" font-weight="800" fill="#4A8366">D</text>
+    <text x="588" y="342" text-anchor="middle" class="mono ink" font-size="13">Data model</text>
+  </g>
+  <g class="chip c4">
+    <rect class="glow" x="737" y="252" width="156" height="128" rx="14" fill="#5B8DB8" opacity="0.25"/>
+    <rect x="751" y="270" width="136" height="100" rx="12" fill="#1F1B16"/>
+    <rect x="745" y="264" width="136" height="100" rx="12" fill="#E5EEF6" stroke="#1F1B16" stroke-width="2"/>
+    <text x="813" y="312" text-anchor="middle" class="mono" font-size="34" font-weight="800" fill="#3E6E99">I</text>
+    <text x="813" y="342" text-anchor="middle" class="mono ink" font-size="13">Interface</text>
+  </g>
+  <g class="chip c5">
+    <rect class="glow" x="962" y="252" width="156" height="128" rx="14" fill="#9C7BC4" opacity="0.25"/>
+    <rect x="976" y="270" width="136" height="100" rx="12" fill="#1F1B16"/>
+    <rect x="970" y="264" width="136" height="100" rx="12" fill="#EFE8F7" stroke="#1F1B16" stroke-width="2"/>
+    <text x="1038" y="312" text-anchor="middle" class="mono" font-size="34" font-weight="800" fill="#7A58A6">O</text>
+    <text x="1038" y="342" text-anchor="middle" class="mono ink" font-size="13">Optimizations</text>
+  </g>
+
+  <text x="1150" y="406" text-anchor="end" class="mono muted" font-size="13">7 modules · 22 lessons · free &amp; self-paced</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1OWQzZjk5Ny05YmZlLTQxMzQtOTc1MC1lM2U2ZjFmZWIyN2EAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaO4CVDngUjgkunF4NHly31MAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0Mzc2NDdkYy0zMWMyLTRjM2QtODUwYi0xOTg4OTA5OWY4NDFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoypSeajSPHpm1f7EbFn6CXAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQKuMxBHHAtxlOA81kzSe0gTKisfmcuAN5ORhvFMEZ7ykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaA6kpAgGjV760D455bXW3JoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAytChnOCMrmXqcB0kgm+yKaJ1hZFixvQkHnoirfXxF8ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR7pZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU5ZDNmOTk3LTliZmUtNDEzNC05NzUwLWUzZTZmMWZlYjI3YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjY0YjJhOTVkLTBhNWYtNDI1MS1hMjhiLWZmZmI0YjNhYjE4MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBAq4zEEccC3GU4DzWTNJ7SBMqKx+Zy4A3k5GG8UwRnvKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggPC4yPr49nDNS+6j2y/oCaNh6GUriGb32UT1SNzPA8rCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggQD7vThsvDgHkRryaq2YserKQYjjOnfEehIKsdW0eITp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBEsd/roOuVhwJGexIk1FUe2eU44PRm9UjwX/kI9sXyofPlI5W16XWBEnoOSICnFRb43JnbJRR/uGexny4ORsRM=</c2pa:manifest></metadata></svg>

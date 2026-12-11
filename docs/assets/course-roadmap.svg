@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">Frontend Blueprint course roadmap</title>
+  <desc id="desc">Seven modules connected by an animated path: 1 Foundations, 2 Rendering and Architecture, 3 Data and State, 4 Performance, 5 Safe, Inclusive and Tested, 6 Scaling Up, 7 Interview Case Studies.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1F1B16" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+      .ink { fill: #1F1B16; } .muted { fill: #6B6257; }
+
+      .path { stroke-dasharray: 8 10; animation: flow 1.4s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -36; } }
+
+      .card { animation: pop .7s cubic-bezier(.2,.9,.25,1.2) both; }
+      .m1 { animation-delay: .1s; } .m2 { animation-delay: .3s; } .m3 { animation-delay: .5s; }
+      .m4 { animation-delay: .7s; } .m5 { animation-delay: .9s; } .m6 { animation-delay: 1.1s; }
+      .m7 { animation-delay: 1.3s; }
+      @keyframes pop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+      .badge { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+      @keyframes ping { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(2.1); opacity: 0; } }
+
+      .star { transform-box: fill-box; transform-origin: center; animation: spin 8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+        .badge { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect x="16" y="16" width="1174" height="534" rx="18" fill="#1F1B16"/>
+  <rect x="6" y="6" width="1174" height="534" rx="18" fill="#FBF7EF" stroke="#1F1B16" stroke-width="2.5"/>
+  <rect x="6" y="6" width="1174" height="534" rx="18" fill="url(#grid)"/>
+
+  <text x="50" y="62" class="mono ink" font-size="26" font-weight="800">The learning path</text>
+  <text x="50" y="88" class="mono muted" font-size="14">From how a browser paints a pixel → to designing chat in an interview.</text>
+
+  <!-- Connecting path (snake) -->
+  <path class="path" d="M175 200 H 1035 C 1110 200 1110 400 1035 400 H 296" fill="none" stroke="#1F1B16" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Row 1 -->
+  <g class="card m1">
+    <rect x="66" y="136" width="230" height="128" rx="12" fill="#1F1B16"/>
+    <rect x="60" y="130" width="230" height="128" rx="12" fill="#FDEDE7" stroke="#1F1B16" stroke-width="2"/>
+    <circle cx="92" cy="162" r="15" fill="#E8775A" stroke="#1F1B16" stroke-width="2"/>
+    <text x="92" y="167" text-anchor="middle" class="mono ink" font-size="14" font-weight="800">1</text>
+    <text x="118" y="168" class="mono ink" font-size="16" font-weight="800">Foundations</text>
+    <text x="78" y="202" class="mono muted" font-size="12">RADIO framework</text>
+    <text x="78" y="222" class="mono muted" font-size="12">How requests travel</text>
+    <text x="78" y="242" class="mono muted" font-size="12">How browsers render</text>
+  </g>
+  <g class="card m2">
+    <rect x="346" y="136" width="230" height="128" rx="12" fill="#1F1B16"/>
+    <rect x="340" y="130" width="230" height="128" rx="12" fill="#FCF3DF" stroke="#1F1B16" stroke-width="2"/>
+    <circle cx="372" cy="162" r="15" fill="#E9B44C" stroke="#1F1B16" stroke-width="2"/>
+    <text x="372" y="167" text-anchor="middle" class="mono ink" font-size="14" font-weight="800">2</text>
+    <text x="398" y="168" class="mono ink" font-size="16" font-weight="800">Rendering</text>
+    <text x="358" y="202" class="mono muted" font-size="12">CSR · SSR · SSG · ISR</text>
+    <text x="358" y="222" class="mono muted" font-size="12">Server Components</text>
+    <text x="358" y="242" class="mono muted" font-size="12">Streaming · Suspense</text>
+  </g>
+  <g class="card m3">
+    <rect x="626" y="136" width="230" height="128" rx="12" fill="#1F1B16"/>
+    <rect x="620" y="130" width="230" height="128" rx="12" fill="#E6F2EB" stroke="#1F1B16" stroke-width="2"/>
+    <circle cx="652" cy="162" r="15" fill="#6FA88B" stroke="#1F1B16" stroke-width="2"/>
+    <text x="652" y="167" text-anchor="middle" class="mono ink" font-size="14" font-weight="800">3</text>
+    <text x="678" y="168" class="mono ink" font-size="16" font-weight="800">Data &amp; State</text>
+    <text x="638" y="202" class="mono muted" font-size="12">REST vs GraphQL</text>
+    <text x="638" y="222" class="mono muted" font-size="12">State ownership</text>
+    <text x="638" y="242" class="mono muted" font-size="12">Caching</text>
+  </g>
+  <g class="card m4">
+    <rect x="906" y="136" width="230" height="128" rx="12" fill="#1F1B16"/>
+    <rect x="900" y="130" width="230" height="128" rx="12" fill="#E5EEF6" stroke="#1F1B16" stroke-width="2"/>
+    <circle cx="932" cy="162" r="15" fill="#5B8DB8" stroke="#1F1B16" stroke-width="2"/>
+    <text x="932" y="167" text-anchor="middle" class="mono ink" font-size="14" font-weight="800">4</text>
+    <text x="958" y="168" class="mono ink" font-size="16" font-weight="800">Performance</text>
+    <text x="918" y="202" class="mono muted" font-size="12">Core Web Vitals</text>
+    <text x="918" y="222" class="mono muted" font-size="12">Code splitting</text>
+    <text x="918" y="242" class="mono muted" font-size="12">UIs under load</text>
+  </g>
+
+  <!-- Row 2 (right to left) -->
+  <g class="card m5">
+    <rect x="906" y="336" width="230" height="128" rx="12" fill="#1F1B16"/>
+    <rect x="900" y="330" width="230" height="128" rx="12" fill="#EFE8F7" stroke="#1F1B16" stroke-width="2"/>
+    <circle cx="932" cy="362" r="15" fill="#9C7BC4" stroke="#1F1B16" stroke-width="2"/>
+    <text x="932" y="367" text-anchor="middle" class="mono ink" font-size="14" font-weight="800">5</text>
+    <text x="958" y="368" class="mono ink" font-size="16" font-weight="800">Safe &amp; Tested</text>
+    <text x="918" y="402" class="mono muted" font-size="12">Security · a11y · i18n</text>
+    <text x="918" y="422" class="mono muted" font-size="12">Testing</text>
+    <text x="918" y="442" class="mono muted" font-size="12">Monitoring</text>
+  </g>
+  <g class="card m6">
+    <rect x="626" y="336" width="230" height="128" rx="12" fill="#1F1B16"/>
+    <rect x="620" y="330" width="230" height="128" rx="12" fill="#F4EEE4" stroke="#1F1B16" stroke-width="2"/>
+    <circle cx="652" cy="362" r="15" fill="#C9A27E" stroke="#1F1B16" stroke-width="2"/>
+    <text x="652" y="367" text-anchor="middle" class="mono ink" font-size="14" font-weight="800">6</text>
+    <text x="678" y="368" class="mono ink" font-size="16" font-weight="800">Scaling Up</text>
+    <text x="638" y="402" class="mono muted" font-size="12">Offline-first</text>
+    <text x="638" y="422" class="mono muted" font-size="12">Real-time collaboration</text>
+    <text x="638" y="442" class="mono muted" font-size="12">Monorepos · micro-FEs</text>
+  </g>
+  <g class="card m7">
+    <circle class="badge" cx="372" cy="362" r="15" fill="#E8775A"/>
+    <rect x="346" y="336" width="230" height="128" rx="12" fill="#1F1B16"/>
+    <rect x="340" y="330" width="230" height="128" rx="12" fill="#1F1B16" stroke="#1F1B16" stroke-width="2"/>
+    <circle cx="372" cy="362" r="15" fill="#E8775A" stroke="#FBF7EF" stroke-width="2"/>
+    <text x="372" y="367" text-anchor="middle" class="mono ink" font-size="14" font-weight="800">7</text>
+    <text x="398" y="368" class="mono" font-size="16" font-weight="800" fill="#FBF7EF">Case Studies</text>
+    <text x="358" y="402" class="mono" font-size="12" fill="#D9D1C3">Autocomplete</text>
+    <text x="358" y="422" class="mono" font-size="12" fill="#D9D1C3">News feed</text>
+    <text x="358" y="442" class="mono" font-size="12" fill="#D9D1C3">Chat app</text>
+  </g>
+
+  <!-- Finish flag -->
+  <g class="card m7">
+    <rect x="66" y="336" width="230" height="128" rx="12" fill="none" stroke="#1F1B16" stroke-width="2" stroke-dasharray="6 6"/>
+    <g class="star"><path d="M181 362 l6 12 13 2 -9.5 9 2.3 13 -11.8 -6.2 -11.8 6.2 2.3 -13 -9.5 -9 13 -2z" fill="#E9B44C" stroke="#1F1B16" stroke-width="1.5"/></g>
+    <text x="181" y="428" text-anchor="middle" class="mono ink" font-size="15" font-weight="800">Interview-ready</text>
+    <text x="181" y="448" text-anchor="middle" class="mono muted" font-size="12">explain every trade-off</text>
+  </g>
+
+  <text x="1140" y="516" text-anchor="end" class="mono muted" font-size="13">every lesson → animated diagram · code sample · quiz</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNzFiNjI3YS1mNGU3LTQ2NjQtYTExMS02ZTBkYTc5MzNhN2MAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIVRRhco1JkLFN139zRGbhQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5YzYxZGRjMS1iNTgzLTQ5OGYtYjlkYS0wYmE3NjRjM2MyYTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoBseVb3VWyhUP7rElWqnZZQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg6BHOKfFCmXMcc/EIZG+dBi7hi0tItgi4+i8A+N9O1gKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBMF++OuQ6REeoKE11VfupMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIngl+8YFdigEwFzNQJOYDCCDhVnntIBJ5wMtmy2tBttZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSJTZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU3MWI2MjdhLWY0ZTctNDY2NC1hMTExLTZlMGRhNzkzM2E3Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjUzMzFiMTJkLTMyZTEtNDM1OS1iM2E5LWU1NjE4ZmU0Y2RlY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDoEc4p8UKZcxxz8Qhkb50GLuGLS0i2CLj6LwD4307WAqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgglBG0MljxEtjqhgEhVS0QEfYdZY0QzrP9lIGp6CR9Y2eiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggaaylNF069Px8fuC3z6AcEF8qcfABQkZihJv4WUQHYsZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOl+cYSv4AujdqLgfiIOytDTPGrlWuXMiDla/LiBqjushDKNn7L+0K0kG6YwXS2S38WRzF40YmwHlSyHWWwrYgc=</c2pa:manifest></metadata></svg>
